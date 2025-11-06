@@ -50,9 +50,7 @@ const Card = ({ card, onDelete, isOverlay = false, index, columnColor }) => {
     <div
       ref={setNodeRef}
       style={style}
-      {...attributes}
-      {...listeners}
-      className={`group bg-white rounded-xl shadow-sm hover:shadow-lg border-2 border-gray-200 ${getHoverBorderColor()} transition-all duration-200 cursor-grab active:cursor-grabbing ${
+      className={`group bg-white rounded-xl shadow-sm hover:shadow-lg border-2 border-gray-200 ${getHoverBorderColor()} transition-all duration-200 ${
         isOverlay ? 'rotate-3 shadow-2xl scale-105' : ''
       }`}
     >
@@ -62,17 +60,32 @@ const Card = ({ card, onDelete, isOverlay = false, index, columnColor }) => {
             <div className={`w-6 h-6 ${columnColor} text-white text-xs font-bold rounded-full flex items-center justify-center shadow-sm`}>
               {(index || 0) + 1}
             </div>
-            <GripVertical size={14} className="text-gray-300 group-hover:text-gray-400 transition-colors" />
+            <div
+              {...attributes}
+              {...listeners}
+              className="cursor-grab active:cursor-grabbing touch-none"
+            >
+              <GripVertical size={14} className="text-gray-300 group-hover:text-gray-400 transition-colors" />
+            </div>
           </div>
-          <h4 className="text-gray-800 font-semibold text-sm leading-relaxed flex-1">
-            {card.title}
-          </h4>
+          <div
+            {...attributes}
+            {...listeners}
+            className="flex-1 cursor-grab active:cursor-grabbing touch-none"
+          >
+            <h4 className="text-gray-800 font-semibold text-sm leading-relaxed">
+              {card.title}
+            </h4>
+          </div>
           <button
             onClick={(e) => {
               e.stopPropagation()
               onDelete(card.id)
             }}
-            className="opacity-0 group-hover:opacity-100 text-gray-400 hover:text-red-500 hover:bg-red-50 p-1.5 rounded-full transition-all duration-200 flex-shrink-0"
+            onTouchStart={(e) => {
+              e.stopPropagation()
+            }}
+            className="text-gray-400 hover:text-red-500 hover:bg-red-50 p-1.5 rounded-full transition-all duration-200 flex-shrink-0 touch-auto"
           >
             <X size={14} />
           </button>

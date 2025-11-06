@@ -3,6 +3,8 @@ import {
   DndContext,
   DragOverlay,
   PointerSensor,
+  TouchSensor,
+  MouseSensor,
   useSensor,
   useSensors,
   closestCorners,
@@ -69,6 +71,17 @@ const KanbanBoard = () => {
   const [selectedColumnId, setSelectedColumnId] = useState(null)
 
   const sensors = useSensors(
+    useSensor(MouseSensor, {
+      activationConstraint: {
+        distance: 8,
+      },
+    }),
+    useSensor(TouchSensor, {
+      activationConstraint: {
+        delay: 200,
+        tolerance: 8,
+      },
+    }),
     useSensor(PointerSensor, {
       activationConstraint: {
         distance: 8,
@@ -108,8 +121,8 @@ const KanbanBoard = () => {
       id: `card-${Date.now()}`,
       title
     }
-    setColumns(columns.map(col => 
-      col.id === columnId 
+    setColumns(columns.map(col =>
+      col.id === columnId
         ? { ...col, cards: [...col.cards, newCard] }
         : col
     ))
@@ -136,8 +149,8 @@ const KanbanBoard = () => {
     if (columns.find(col => col.id === id)) {
       return id
     }
-    
-    return columns.find(col => 
+
+    return columns.find(col =>
       col.cards.find(card => card.id === id)
     )?.id
   }
@@ -148,7 +161,7 @@ const KanbanBoard = () => {
 
   const handleDragOver = (event) => {
     const { active, over } = event
-    
+
     if (!over) return
 
     const activeId = active.id
@@ -204,7 +217,7 @@ const KanbanBoard = () => {
     // Card over column
     if (isActiveACard && isOverAColumn) {
       const activeContainer = findContainer(activeId)
-      
+
       if (!activeContainer) return
 
       if (activeContainer !== overId) {
@@ -270,7 +283,7 @@ const KanbanBoard = () => {
             if (col.id === activeContainer) {
               const activeIndex = col.cards.findIndex(card => card.id === activeId)
               const overIndex = col.cards.findIndex(card => card.id === overId)
-              
+
               return {
                 ...col,
                 cards: arrayMove(col.cards, activeIndex, overIndex)
@@ -310,7 +323,7 @@ const KanbanBoard = () => {
             />
           ))}
         </SortableContext>
-        
+
         <button
           onClick={() => setShowColumnModal(true)}
           className="w-full h-fit bg-white border-2 border-dashed border-gray-300 hover:border-gray-400 rounded-xl p-6 transition-all duration-200 flex items-center justify-center gap-3 text-gray-500 hover:text-gray-700 group hover:shadow-md"
@@ -333,7 +346,7 @@ const KanbanBoard = () => {
         }}
       >
         <div className="space-y-4">
-         
+
           <AddItemForm
             onSubmit={addColumn}
             onCancel={() => setShowColumnModal(false)}
@@ -370,17 +383,17 @@ const KanbanBoard = () => {
         {activeColumn && (
           <Column
             column={activeColumn}
-            onDeleteColumn={() => {}}
-            onAddCard={() => {}}
-            onDeleteCard={() => {}}
+            onDeleteColumn={() => { }}
+            onAddCard={() => { }}
+            onDeleteCard={() => { }}
             isOverlay
           />
         )}
         {activeCard && (
-          <Card 
-            card={activeCard} 
-            onDelete={() => {}} 
-            isOverlay 
+          <Card
+            card={activeCard}
+            onDelete={() => { }}
+            isOverlay
             columnColor={columns.find(col => col.cards.some(c => c.id === activeCard.id))?.color}
           />
         )}
